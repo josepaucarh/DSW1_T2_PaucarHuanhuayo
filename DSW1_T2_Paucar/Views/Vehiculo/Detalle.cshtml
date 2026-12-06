@@ -1,0 +1,26 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+<h1 class="h2 mb-3">Detalle del vehículo</h1>
+<div class="card shadow-sm detail-card"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-start"><h2 class="h4">@Model.Marca @Model.Modelo</h2><span class="badge text-bg-@(Model.Estado == EstadoVehiculo.Disponible ? "success" : Model.Estado == EstadoVehiculo.Reservado ? "warning" : "secondary")">@Model.Estado</span></div>
+    <dl class="row mt-3">
+        <dt class="col-sm-4">Identificador</dt><dd class="col-sm-8">@Model.Id</dd>
+        <dt class="col-sm-4">Placa</dt><dd class="col-sm-8">@Model.Placa</dd>
+        <dt class="col-sm-4">Año</dt><dd class="col-sm-8">@Model.Anio</dd>
+        <dt class="col-sm-4">Precio</dt><dd class="col-sm-8">S/ @Model.Precio.ToString("N2")</dd>
+    </dl>
+    <div class="d-flex flex-wrap gap-2">
+        @if (Model.Estado == EstadoVehiculo.Disponible)
+        {
+            <form asp-action="Reservar" asp-route-id="@Model.Id" method="post"><button class="btn btn-success" type="submit">Reservar vehículo</button></form>
+        }
+        else if (Model.Estado == EstadoVehiculo.Reservado)
+        {
+            <form asp-action="FinalizarReserva" asp-route-id="@Model.Id" method="post"><button class="btn btn-primary" type="submit">Finalizar reserva</button></form>
+        }
+        <a asp-action="Buscar" class="btn btn-outline-secondary">Volver a búsqueda</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Listado</a>
+    </div>
+</div></div>

@@ -1,0 +1,27 @@
+@model IEnumerable<Vehiculo>
+@{
+    ViewData["Title"] = "Buscar vehículos";
+}
+<h1 class="h2">Buscar vehículos</h1>
+<p class="text-muted">Ingrese marca y/o modelo para consultar los vehículos disponibles y su información.</p>
+<form asp-action="Buscar" method="get" class="card card-body shadow-sm mb-4">
+    <div class="row align-items-end">
+        <div class="col-md-5 mb-2"><label class="form-label" for="marca">Marca</label><input id="marca" name="marca" value="@ViewBag.Marca" class="form-control" placeholder="Ej. Toyota" /></div>
+        <div class="col-md-5 mb-2"><label class="form-label" for="modelo">Modelo</label><input id="modelo" name="modelo" value="@ViewBag.Modelo" class="form-control" placeholder="Ej. Corolla" /></div>
+        <div class="col-md-2 mb-2"><button class="btn btn-primary w-100" type="submit">Buscar</button></div>
+    </div>
+</form>
+<div class="row g-3">
+@foreach (var item in Model)
+{
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+            <div class="d-flex justify-content-between"><span class="text-muted">#@item.Id · @item.Placa</span><span class="badge text-bg-@(item.Estado == EstadoVehiculo.Disponible ? "success" : item.Estado == EstadoVehiculo.Reservado ? "warning" : "secondary")">@item.Estado</span></div>
+            <h2 class="h5 mt-2">@item.Marca @item.Modelo</h2>
+            <p class="mb-1">Año: @item.Anio</p><p class="fw-bold">S/ @item.Precio.ToString("N2")</p>
+            <a asp-action="Detalle" asp-route-id="@item.Id" class="btn btn-outline-primary">Ver detalle</a>
+        </div></div>
+    </div>
+}
+@if (!Model.Any()) { <div class="col-12"><div class="alert alert-light border">No se encontraron vehículos con esos criterios.</div></div> }
+</div>
